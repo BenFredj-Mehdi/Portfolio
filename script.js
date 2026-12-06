@@ -692,11 +692,10 @@ function initEventImageLightbox() {
     lightboxImage.style.transform = '';
   };
 
-  // Tap the backdrop (not the photo or controls) to close
-  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-  lightboxClose?.addEventListener('click', closeLightbox);
-  prevBtn?.addEventListener('click', () => show(current - 1));
-  nextBtn?.addEventListener('click', () => show(current + 1));
+  // Click/tap anywhere (photo included) to close; only the prev/next arrows keep it open
+  lightbox.addEventListener('click', closeLightbox);
+  prevBtn?.addEventListener('click', (e) => { e.stopPropagation(); show(current - 1); });
+  nextBtn?.addEventListener('click', (e) => { e.stopPropagation(); show(current + 1); });
   if (images.length < 2) { prevBtn.hidden = true; nextBtn.hidden = true; }
 
   document.addEventListener('keydown', (e) => {

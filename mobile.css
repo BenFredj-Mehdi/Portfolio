@@ -233,3 +233,9 @@ body:not(.home-page) main .section:first-child { padding-top: 8px; }
 .site-footer { padding: 8px 0 24px; }
 .site-footer .container { text-align: center; }
 .site-footer .brand { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Home events preview */
+.events-heading { align-items: flex-start; }
+.events-all-btn { width: 100%; order: 2; }
+.section-intro { margin: 0 0 16px; font-size: 15px; }
+.event-preview:active { transform: scale(.98); }
